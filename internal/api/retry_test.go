@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	openai "github.com/openai/openai-go/v3"
+	openai "github.com/openai/openai-go/v4"
 	"github.com/stretchr/testify/require"
 )
 

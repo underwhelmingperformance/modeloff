@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	openai "github.com/openai/openai-go/v3"
+	openai "github.com/openai/openai-go/v4"
 )
 
 // RetryAfter returns the provider-directed delay from err's response.

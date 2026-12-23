@@ -17,7 +17,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	openai "github.com/openai/openai-go/v3"
+	openai "github.com/openai/openai-go/v4"
 	"github.com/stretchr/testify/require"
 
 	"github.com/laney/modeloff/internal/domain"
@@ -2289,7 +2289,7 @@ func (hangingTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 func newHangingClient(chat, meta time.Duration) *OpenRouterClient {
 	httpClient := &http.Client{Transport: hangingTransport{}}
 
-	return NewOpenRouterClient("test-key", "http://hang.invalid", httpClient).
+	return NewOpenRouterClient("test-key", "https://hang.invalid", httpClient).
 		WithTimeouts(chat, meta)
 }
 

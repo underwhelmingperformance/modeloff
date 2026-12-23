@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	openai "github.com/openai/openai-go/v3"
+	openai "github.com/openai/openai-go/v4"
 
 	"github.com/laney/modeloff/internal/domain"
 )
