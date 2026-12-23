@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/url"
 	"slices"
@@ -25,9 +26,9 @@ import (
 	"github.com/laney/modeloff/internal/domain"
 	"github.com/laney/modeloff/internal/observability"
 	"github.com/laney/modeloff/internal/protocol"
-	openai "github.com/openai/openai-go/v3"
-	"github.com/openai/openai-go/v3/option"
-	"github.com/openai/openai-go/v3/shared"
+	openai "github.com/openai/openai-go/v4"
+	"github.com/openai/openai-go/v4/option"
+	"github.com/openai/openai-go/v4/shared"
 	"github.com/tidwall/sjson"
 )
 
@@ -70,11 +71,22 @@ func NewOpenRouterClient(apiKey, baseURL string, httpClient *http.Client) *OpenR
 		httpClient = http.DefaultClient
 	}
 
-	oai := openai.NewClient(
+	opts := []option.RequestOption{
 		option.WithAPIKey(apiKey),
 		option.WithBaseURL(baseURL),
 		option.WithHTTPClient(httpClient),
-	)
+	}
+
+	// openai-go v4 refuses authenticated requests over plain HTTP
+	// except to direct loopback endpoints, and then only when the
+	// caller opts in. A loopback base URL is a local development or
+	// test endpoint, never OpenRouter itself, so opt in for exactly
+	// that case and keep the HTTPS requirement everywhere else.
+	if isLoopbackHTTP(baseURL) {
+		opts = append(opts, option.WithUnsafeAllowHTTP())
+	}
+
+	oai := openai.NewClient(opts...)
 
 	return &OpenRouterClient{
 		oai:            oai,
@@ -86,6 +98,24 @@ func NewOpenRouterClient(apiKey, baseURL string, httpClient *http.Client) *OpenR
 		tracerProvider: otel.GetTracerProvider(),
 		ratios:         newPromptTokenRatios(),
 	}
+}
+
+// isLoopbackHTTP reports whether rawURL is a plain-HTTP URL whose
+// host is a loopback address or localhost.
+func isLoopbackHTTP(rawURL string) bool {
+	u, err := url.Parse(rawURL)
+	if err != nil || u.Scheme != "http" {
+		return false
+	}
+
+	host := u.Hostname()
+	if host == "localhost" {
+		return true
+	}
+
+	ip := net.ParseIP(host)
+
+	return ip != nil && ip.IsLoopback()
 }
 
 // WithTimeouts overrides the per-call chat and meta timeouts on the

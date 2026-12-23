@@ -14,8 +14,8 @@ import (
 
 	"github.com/laney/modeloff/internal/domain"
 	"github.com/laney/modeloff/internal/observability"
-	openai "github.com/openai/openai-go/v3"
-	"github.com/openai/openai-go/v3/shared"
+	openai "github.com/openai/openai-go/v4"
+	"github.com/openai/openai-go/v4/shared"
 )
 
 // nicknameResponse is the structured output the model returns. The
