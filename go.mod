@@ -9,7 +9,7 @@ require (
 	github.com/KarpelesLab/strftime v1.0.1
 	github.com/adrg/xdg v0.5.3
 	github.com/charmbracelet/colorprofile v0.4.3
-	github.com/charmbracelet/ultraviolet v0.0.0-20261229025949-248a43a2084f
+	github.com/charmbracelet/ultraviolet v0.0.0-20261229042049-775574d8bb62
 	github.com/charmbracelet/x/ansi v0.12.3
 	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20261228212732-f8135f544dc2
 	github.com/charmbracelet/x/vt v0.1.2
