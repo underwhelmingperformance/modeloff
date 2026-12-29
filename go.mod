@@ -11,7 +11,7 @@ require (
 	github.com/charmbracelet/colorprofile v0.4.3
 	github.com/charmbracelet/ultraviolet v0.0.0-20261216112014-4a8c41abade1
 	github.com/charmbracelet/x/ansi v0.12.2
-	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20261227002145-8a6bb9717ece
+	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20261228212732-f8135f544dc2
 	github.com/charmbracelet/x/vt v0.1.2
 	github.com/invopop/jsonschema v0.14.0
 	github.com/jeandeaual/go-locale v0.0.0-20250612000132-0ef82f21eade
